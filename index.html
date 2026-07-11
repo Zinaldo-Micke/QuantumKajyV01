@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum kAJY V01 — Zinaldo Quantum Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background particles -->
+  <div class="bg-particles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" stroke="url(#g1)" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="7" stroke="url(#g2)" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="2" fill="#7c3aed"/>
+          <ellipse cx="16" cy="16" rx="14" ry="5" stroke="#06b6d4" stroke-width="0.75" opacity="0.5"/>
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="32" y2="32">
+              <stop offset="0%" stop-color="#7c3aed"/>
+              <stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="32" y2="32">
+              <stop offset="0%" stop-color="#06b6d4"/>
+              <stop offset="100%" stop-color="#7c3aed"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">Quantum Kajy <em>pro</em></span>
+      </div>
+      <nav class="site-nav">
+        <button class="nav-btn active" data-view="calculator">Calculatrice</button>
+        <button class="nav-btn" data-view="lessons">Leçons</button>
+        <button class="nav-btn" data-view="history">Historique</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="site-main">
+
+    <!-- ===== CALCULATOR VIEW ===== -->
+    <section class="view active" id="view-calculator">
+      <div class="calc-layout">
+
+        <!-- Calculator card -->
+        <div class="calc-card">
+          <!-- Screen -->
+          <div class="calc-screen">
+            <div class="screen-label">QUANTUM MODE</div>
+            <div class="screen-expr" id="screen-expr">0</div>
+            <div class="screen-result" id="screen-result"></div>
+            <div class="screen-memory" id="screen-memory"></div>
+          </div>
+
+          <!-- Mode toggle -->
+          <div class="mode-toggle">
+            <button class="mode-btn active" id="btn-standard">Standard</button>
+            <button class="mode-btn" id="btn-scientific">Scientifique</button>
+            <button class="mode-btn" id="btn-programmer">Programmeur</button>
+          </div>
+
+          <!-- Scientific row (hidden by default) -->
+          <div class="sci-row" id="sci-row">
+            <button class="btn-sci" data-action="sin">sin</button>
+            <button class="btn-sci" data-action="cos">cos</button>
+            <button class="btn-sci" data-action="tan">tan</button>
+            <button class="btn-sci" data-action="log">log</button>
+            <button class="btn-sci" data-action="ln">ln</button>
+            <button class="btn-sci" data-action="sqrt">√</button>
+            <button class="btn-sci" data-action="pow2">x²</button>
+            <button class="btn-sci" data-action="pow3">x³</button>
+            <button class="btn-sci" data-action="inv">1/x</button>
+            <button class="btn-sci" data-action="pi">π</button>
+            <button class="btn-sci" data-action="e">e</button>
+            <button class="btn-sci" data-action="fact">n!</button>
+          </div>
+
+          <!-- Programmer row (hidden) -->
+          <div class="prog-row" id="prog-row">
+            <button class="btn-prog" data-action="bin">BIN</button>
+            <button class="btn-prog" data-action="oct">OCT</button>
+            <button class="btn-prog" data-action="hex">HEX</button>
+            <button class="btn-prog" data-action="and">AND</button>
+            <button class="btn-prog" data-action="or">OR</button>
+            <button class="btn-prog" data-action="xor">XOR</button>
+            <button class="btn-prog" data-action="not">NOT</button>
+            <button class="btn-prog" data-action="lsh">&lt;&lt;</button>
+            <button class="btn-prog" data-action="rsh">&gt;&gt;</button>
+          </div>
+
+          <!-- Main keypad -->
+          <div class="keypad">
+            <!-- Row 1 -->
+            <button class="btn btn-util" data-action="mc">MC</button>
+            <button class="btn btn-util" data-action="mr">MR</button>
+            <button class="btn btn-util" data-action="ms">M+</button>
+            <button class="btn btn-clear" data-action="clear">C</button>
+
+            <!-- Row 2 -->
+            <button class="btn btn-util" data-action="sign">±</button>
+            <button class="btn btn-util" data-action="percent">%</button>
+            <button class="btn btn-util" data-action="backspace">⌫</button>
+            <button class="btn btn-op" data-action="/">÷</button>
+
+            <!-- Row 3 -->
+            <button class="btn btn-num" data-action="7">7</button>
+            <button class="btn btn-num" data-action="8">8</button>
+            <button class="btn btn-num" data-action="9">9</button>
+            <button class="btn btn-op" data-action="*">×</button>
+
+            <!-- Row 4 -->
+            <button class="btn btn-num" data-action="4">4</button>
+            <button class="btn btn-num" data-action="5">5</button>
+            <button class="btn btn-num" data-action="6">6</button>
+            <button class="btn btn-op" data-action="-">−</button>
+
+            <!-- Row 5 -->
+            <button class="btn btn-num" data-action="1">1</button>
+            <button class="btn btn-num" data-action="2">2</button>
+            <button class="btn btn-num" data-action="3">3</button>
+            <button class="btn btn-op" data-action="+">+</button>
+npm run dev
+
+            <!-- Row 6 -->
+            <button class="btn btn-num btn-zero" data-action="0">0</button>
+            <button class="btn btn-num" data-action=".">.</button>
+            <button class="btn btn-eq" data-action="=">=</button>
+          </div>
+        </div>
+
+        <!-- Side panel: quick conversion -->
+        <div class="side-panel">
+          <div class="panel-card">
+            <h3 class="panel-title">Conversions rapides</h3>
+            <div class="conv-group">
+              <label class="conv-label">Température</label>
+              <div class="conv-row">
+                <input class="conv-input" type="number" id="conv-c" placeholder="°C">
+                <span class="conv-arrow">→</span>
+                <input class="conv-input" type="number" id="conv-f" placeholder="°F" readonly>
+              </div>
+            </div>
+            <div class="conv-group">
+              <label class="conv-label">Longueur</label>
+              <div class="conv-row">
+                <input class="conv-input" type="number" id="conv-km" placeholder="km">
+                <span class="conv-arrow">→</span>
+                <input class="conv-input" type="number" id="conv-mi" placeholder="miles" readonly>
+              </div>
+            </div>
+            <div class="conv-group">
+              <label class="conv-label">Masse</label>
+              <div class="conv-row">
+                <input class="conv-input" type="number" id="conv-kg" placeholder="kg">
+                <span class="conv-arrow">→</span>
+                <input class="conv-input" type="number" id="conv-lb" placeholder="lbs" readonly>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3 class="panel-title">Constantes</h3>
+            <ul class="const-list">
+              <li class="const-item" data-value="299792458">
+                <span class="const-name">c</span>
+                <span class="const-val">299 792 458 m/s</span>
+              </li>
+              <li class="const-item" data-value="6.674e-11">
+                <span class="const-name">G</span>
+                <span class="const-val">6.674×10⁻¹¹</span>
+              </li>
+              <li class="const-item" data-value="6.626e-34">
+                <span class="const-name">h</span>
+                <span class="const-val">6.626×10⁻³⁴ J·s</span>
+              </li>
+              <li class="const-item" data-value="1.602e-19">
+                <span class="const-name">e</span>
+                <span class="const-val">1.602×10⁻¹⁹ C</span>
+              </li>
+              <li class="const-item" data-value="6.022e23">
+                <span class="const-name">Nₐ</span>
+                <span class="const-val">6.022×10²³</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LESSONS VIEW ===== -->
+    <section class="view" id="view-lessons">
+      <div class="lessons-layout">
+
+        <!-- Sidebar -->
+        <aside class="lessons-sidebar">
+          <h2 class="sidebar-title">Modules</h2>
+          <nav class="lessons-nav">
+            <button class="lesson-nav-btn active" data-lesson="algebra">Algèbre</button>
+            <button class="lesson-nav-btn" data-lesson="trigonometry">Trigonométrie</button>
+            <button class="lesson-nav-btn" data-lesson="calculus">Calcul différentiel</button>
+            <button class="lesson-nav-btn" data-lesson="statistics">Statistiques</button>
+            <button class="lesson-nav-btn" data-lesson="complex">Nombres complexes</button>
+          </nav>
+        </aside>
+
+        <!-- Lesson content -->
+        <div class="lesson-content" id="lesson-content">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HISTORY VIEW ===== -->
+    <section class="view" id="view-history">
+      <div class="history-layout">
+        <div class="history-header">
+          <h2 class="history-title">Historique des calculs</h2>
+          <button class="btn-clear-hist" id="btn-clear-hist">Effacer tout</button>
+        </div>
+        <div class="history-list" id="history-list">
+          <p class="history-empty">Aucun calcul enregistré.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>Copyright © 2026 Zinaldo Quantum Lab  
+Tous droits réservés.  
+La reproduction, la distribution ou la modification de ce logiciel, en tout ou en partie, est interdite sans l’autorisation écrite préalable de Zinaldo Quantum Lab.  
+ <span class="footer-brand">Zinaldo Quantum Lab</span> — QuantumCalc PRO</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
